@@ -2,11 +2,9 @@
 <html lang="en" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>VIRALHUB — Premium Video Hub</title>
-  <!-- Tailwind CSS CDN -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>VIRALHUB — Sanskari Club</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -18,8 +16,9 @@
         extend: {
           fontFamily: { sans: ['Inter', 'sans-serif'] },
           colors: {
-            obsidian: '#0b0e14',
-            surface: '#121722',
+            obsidian: '#0a0e17',
+            surface: '#111827',
+            accent: '#3b82f6',
             cyanGlow: '#00d2ff',
             violetGlow: '#7c3aed'
           }
@@ -35,118 +34,107 @@
     }
 
     body {
-      background-color: #0b0e14;
+      background-color: #0a0e17;
       color: #f1f5f9;
       font-family: 'Inter', sans-serif;
       overflow-x: hidden;
       background-image:
-        radial-gradient(circle at 12% 0%, rgba(0, 210, 255, 0.08), transparent 32%),
-        radial-gradient(circle at 88% 8%, rgba(124, 58, 237, 0.1), transparent 35%);
+        radial-gradient(circle at 10% 0%, rgba(0, 210, 255, 0.08), transparent 32%),
+        radial-gradient(circle at 90% 5%, rgba(124, 58, 237, 0.1), transparent 36%);
       min-height: 100vh;
     }
 
-    /* Glassmorphism Utilities */
     .glass {
-      background: rgba(18, 23, 34, 0.72);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(12, 17, 29, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-color: rgba(255, 255, 255, 0.07);
     }
 
     .glass-card {
-      background: linear-gradient(180deg, rgba(22, 28, 42, 0.85) 0%, rgba(15, 20, 30, 0.92) 100%);
+      background: linear-gradient(180deg, rgba(21, 29, 46, 0.92) 0%, rgba(13, 18, 30, 0.96) 100%);
       border: 1px solid rgba(255, 255, 255, 0.07);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.25s ease,
-                  box-shadow 0.25s ease;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
 
     .glass-card:hover {
-      transform: translateY(-4px);
       border-color: rgba(0, 210, 255, 0.35);
-      box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.65), 0 0 24px -8px rgba(0, 210, 255, 0.25);
+      box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.7), 0 0 18px -6px rgba(0, 210, 255, 0.2);
     }
 
-    /* Hide Horizontal Scrollbar */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
+    /* Smooth Auto-Hide Header */
+    #smartHeader {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+    #smartHeader.header-hidden {
+      transform: translateY(-100%);
     }
 
-    /* Hero Vignette */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
     .hero-overlay {
       background:
-        linear-gradient(90deg, #0b0e14 0%, rgba(11, 14, 20, 0.88) 45%, rgba(11, 14, 20, 0.35) 100%),
-        linear-gradient(180deg, rgba(11, 14, 20, 0.1) 0%, rgba(11, 14, 20, 0.95) 100%);
+        linear-gradient(90deg, #0a0e17 0%, rgba(10, 14, 23, 0.85) 48%, rgba(10, 14, 23, 0.25) 100%),
+        linear-gradient(180deg, rgba(10, 14, 23, 0.05) 0%, rgba(10, 14, 23, 0.94) 100%);
     }
 
-    /* Toast Animation */
     @keyframes toastIn {
-      from { opacity: 0; transform: translate(-50%, 16px) scale(0.96); }
+      from { opacity: 0; transform: translate(-50%, 14px) scale(0.95); }
       to { opacity: 1; transform: translate(-50%, 0) scale(1); }
     }
-    .toast-active {
-      animation: toastIn 0.22s ease forwards;
-    }
+    .toast-active { animation: toastIn 0.2s ease forwards; }
 
-    /* Drawer Animation */
-    .drawer-panel {
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    @keyframes modalFade {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
     }
+    .modal-anim { animation: modalFade 0.22s ease forwards; }
   </style>
 </head>
 <body class="flex flex-col min-h-screen">
 
-  <!-- ==================== TOP HEADER ==================== -->
-  <header class="sticky top-0 z-40 glass border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <!-- Brand Logo -->
-      <a href="#top" onclick="resetFilters()" class="flex items-center gap-2.5 shrink-0 group">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#00d2ff] to-[#7c3aed] flex items-center justify-center shadow-lg shadow-cyan-500/25 group-hover:scale-105 transition">
-          <svg class="w-5 h-5 text-white ml-0.5" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M8 5.14v14l11-7-11-7z"/>
+  <!-- ==================== SMART AUTO-HIDE HEADER ==================== -->
+  <header id="smartHeader" class="fixed top-0 left-0 right-0 z-40 glass border-b">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 pt-2 pb-2 space-y-2">
+      <!-- Top Row: Logo + Count -->
+      <div class="flex items-center justify-between gap-2">
+        <a href="#top" onclick="resetFilters()" class="flex items-center gap-2 shrink-0">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#00d2ff] to-[#7c3aed] flex items-center justify-center shadow-md shadow-cyan-500/20">
+            <svg class="w-4 h-4 text-white ml-0.5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5.14v14l11-7-11-7z"/>
+            </svg>
+          </div>
+          <div class="leading-none">
+            <span class="text-base font-black tracking-tight text-white">VIRAL<span class="bg-gradient-to-r from-[#00d2ff] to-[#7c3aed] bg-clip-text text-transparent">HUB</span></span>
+            <span class="block text-[9px] font-bold uppercase tracking-[0.18em] text-slate-400">Sanskari Club</span>
+          </div>
+        </a>
+
+        <!-- Desktop Compact Search -->
+        <div class="hidden sm:flex flex-1 max-w-sm relative mx-4">
+          <svg class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
           </svg>
+          <input
+            id="searchInputDesktop"
+            type="text"
+            placeholder="Search videos..."
+            oninput="handleSearch(this.value)"
+            class="w-full bg-white/[0.06] focus:bg-[#0f1625] border border-white/10 focus:border-[#00d2ff]/60 rounded-full pl-8 pr-3 py-1.5 text-xs text-white placeholder-slate-400 focus:outline-none transition"
+          />
         </div>
-        <div class="leading-none">
-          <span class="text-lg font-black tracking-tight text-white">VIRAL<span class="bg-gradient-to-r from-[#00d2ff] to-[#7c3aed] bg-clip-text text-transparent">HUB</span></span>
-          <span class="hidden sm:block text-[9px] font-semibold uppercase tracking-[0.22em] text-slate-400 mt-0.5">Premium Streaming</span>
-        </div>
-      </a>
 
-      <!-- Live Search Bar (Desktop & Tablet) -->
-      <div class="hidden sm:flex flex-1 max-w-md relative mx-4">
-        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
-        </svg>
-        <input
-          id="searchInputDesktop"
-          type="text"
-          placeholder="Search videos by title or category..."
-          oninput="handleSearch(this.value)"
-          class="w-full bg-white/[0.05] hover:bg-white/[0.07] focus:bg-[#0f1522] border border-white/10 focus:border-[#00d2ff]/60 rounded-full pl-10 pr-4 py-2 text-sm text-white placeholder-slate-400 focus:outline-none transition"
-        />
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/10 shrink-0">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#00d2ff] animate-pulse"></span>
+          <span id="totalVideosPill" class="text-[11px] font-bold text-slate-200 tabular-nums">0 Videos</span>
+        </div>
       </div>
 
-      <!-- Quick Stats Pill -->
-      <div class="flex items-center gap-2 shrink-0">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.05] border border-white/10">
-          <span class="w-2 h-2 rounded-full bg-[#00d2ff] animate-pulse"></span>
-          <span id="totalVideosPill" class="text-xs font-bold text-slate-200 tabular-nums">0 Videos</span>
-        </div>
-        <!-- Data Source Indicator (Live / Demo) -->
-        <span id="dataSourceBadge" class="hidden md:inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-violet-500/15 text-violet-300 border border-violet-500/30">
-          Demo Mode
-        </span>
-      </div>
-    </div>
-
-    <!-- Mobile Search Bar -->
-    <div class="sm:hidden px-4 pb-3">
-      <div class="relative">
-        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <!-- Mobile Slim Search Bar -->
+      <div class="sm:hidden relative">
+        <svg class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
         </svg>
         <input
@@ -154,67 +142,60 @@
           type="text"
           placeholder="Search videos..."
           oninput="handleSearch(this.value)"
-          class="w-full bg-white/[0.05] border border-white/10 focus:border-[#00d2ff]/60 rounded-full pl-10 pr-4 py-2 text-sm text-white placeholder-slate-400 focus:outline-none transition"
+          class="w-full bg-white/[0.06] border border-white/10 focus:border-[#00d2ff]/60 rounded-full pl-8 pr-3 py-1.5 text-xs text-white placeholder-slate-400 focus:outline-none transition"
         />
       </div>
+
+      <!-- Compact Category Tabs inside same sticky header -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5" id="categoryTabs"></div>
     </div>
   </header>
 
-  <!-- ==================== STICKY FILTER TABS ==================== -->
-  <nav class="sticky top-[116px] sm:top-16 z-30 bg-[#0b0e14]/90 backdrop-blur-md border-b border-white/5">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar" id="categoryTabs">
-      <!-- Populated by JavaScript -->
-    </div>
-  </nav>
+  <!-- Spacer for fixed header -->
+  <div id="headerSpacer" class="h-[124px] sm:h-[96px]"></div>
 
   <!-- ==================== MAIN CONTENT ==================== -->
-  <main id="top" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-8">
+  <main id="top" class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 py-4 space-y-6">
 
-    <!-- FEATURED HERO BANNER (Latest Most Viral Video) -->
+    <!-- FEATURED HERO BANNER -->
     <section id="heroSection" class="hidden">
-      <div class="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl min-h-[300px] sm:min-h-[380px] flex items-end">
-        <!-- Backdrop Thumbnail -->
+      <div class="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl min-h-[210px] sm:min-h-[300px] flex items-end cursor-pointer" onclick="openHeroGallery()">
         <img
           id="heroBackdrop"
           src=""
           alt="Featured Video"
-          class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700"
-          onerror="this.src='https://placehold.co/1280x720/121722/00d2ff?text=VIRALHUB+FEATURED'"
+          class="absolute inset-0 w-full h-full object-cover object-center"
+          onerror="this.src='https://placehold.co/1280x720/111827/00d2ff?text=VIRALHUB'"
         />
         <div class="hero-overlay absolute inset-0"></div>
 
-        <!-- Hero Content -->
-        <div class="relative z-10 p-6 sm:p-10 max-w-2xl space-y-3.5">
-          <div class="flex flex-wrap items-center gap-2.5">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 text-[11px] font-extrabold uppercase tracking-wider">
+        <div class="relative z-10 p-4 sm:p-8 max-w-xl space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-500/25 border border-rose-400/40 text-rose-200 text-[10px] font-extrabold uppercase tracking-wider">
               <span class="w-1.5 h-1.5 rounded-full bg-rose-400 animate-ping"></span>
-              Featured • Most Viral
+              Most Viral
             </span>
-            <span id="heroDate" class="text-xs font-medium text-slate-300"></span>
+            <span id="heroDate" class="text-[11px] font-medium text-slate-300"></span>
           </div>
 
-          <h1 id="heroTitle" class="text-2xl sm:text-4xl font-black tracking-tight text-white leading-tight"></h1>
-          <p id="heroDesc" class="text-sm sm:text-base text-slate-300 line-clamp-2 max-w-xl"></p>
+          <h1 id="heroTitle" class="text-lg sm:text-3xl font-black tracking-tight text-white leading-snug line-clamp-2"></h1>
 
-          <div class="flex flex-wrap items-center gap-3 pt-1">
+          <div class="flex items-center gap-2 pt-1" onclick="event.stopPropagation()">
             <a
               id="heroWatchBtn"
               href="#"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#00d2ff] to-[#7c3aed] hover:opacity-95 text-white text-sm font-extrabold shadow-lg shadow-cyan-500/25 active:scale-95 transition"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-[#00d2ff] to-[#7c3aed] text-white text-xs font-extrabold shadow-lg shadow-cyan-500/20 active:scale-95 transition"
             >
-              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
               Watch Now
             </a>
             <button
               id="heroCopyBtn"
               type="button"
-              class="inline-flex items-center gap-2 px-4 py-3 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-white text-sm font-semibold active:scale-95 transition"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-semibold active:scale-95 transition"
             >
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-              </svg>
               Copy Link
             </button>
           </div>
@@ -223,236 +204,171 @@
     </section>
 
     <!-- VIDEO GRID SECTION -->
-    <section class="space-y-4">
+    <section class="space-y-3">
       <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5">
-          <h2 id="sectionHeading" class="text-lg sm:text-xl font-extrabold text-white tracking-tight">All Videos</h2>
-          <span id="visibleCount" class="px-2.5 py-0.5 rounded-full bg-white/[0.06] border border-white/10 text-xs font-bold text-slate-300 tabular-nums">0</span>
+        <div class="flex items-center gap-2">
+          <h2 id="sectionHeading" class="text-base sm:text-lg font-extrabold text-white tracking-tight">All Videos</h2>
+          <span id="visibleCount" class="px-2 py-0.5 rounded-full bg-white/[0.06] border border-white/10 text-[11px] font-bold text-slate-300 tabular-nums">0</span>
         </div>
-        <button
-          id="clearSearchBtn"
-          onclick="resetFilters()"
-          class="hidden text-xs font-semibold text-[#00d2ff] hover:underline"
-        >
+        <button id="clearSearchBtn" onclick="resetFilters()" class="hidden text-xs font-semibold text-[#00d2ff]">
           Clear filters
         </button>
       </div>
 
       <!-- Loading Skeleton -->
-      <div id="loadingGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+      <div id="loadingGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
         <div class="rounded-2xl bg-surface/80 border border-white/5 overflow-hidden animate-pulse">
           <div class="aspect-video bg-white/5"></div>
-          <div class="p-4 space-y-2.5"><div class="h-4 bg-white/10 rounded w-3/4"></div><div class="h-3 bg-white/5 rounded w-full"></div></div>
+          <div class="p-3.5 space-y-2"><div class="h-3.5 bg-white/10 rounded w-3/4"></div><div class="h-3 bg-white/5 rounded w-1/2"></div></div>
         </div>
         <div class="rounded-2xl bg-surface/80 border border-white/5 overflow-hidden animate-pulse">
           <div class="aspect-video bg-white/5"></div>
-          <div class="p-4 space-y-2.5"><div class="h-4 bg-white/10 rounded w-2/3"></div><div class="h-3 bg-white/5 rounded w-5/6"></div></div>
-        </div>
-        <div class="hidden lg:block rounded-2xl bg-surface/80 border border-white/5 overflow-hidden animate-pulse">
-          <div class="aspect-video bg-white/5"></div>
-          <div class="p-4 space-y-2.5"><div class="h-4 bg-white/10 rounded w-3/4"></div><div class="h-3 bg-white/5 rounded w-full"></div></div>
-        </div>
-        <div class="hidden xl:block rounded-2xl bg-surface/80 border border-white/5 overflow-hidden animate-pulse">
-          <div class="aspect-video bg-white/5"></div>
-          <div class="p-4 space-y-2.5"><div class="h-4 bg-white/10 rounded w-1/2"></div><div class="h-3 bg-white/5 rounded w-4/5"></div></div>
+          <div class="p-3.5 space-y-2"><div class="h-3.5 bg-white/10 rounded w-2/3"></div><div class="h-3 bg-white/5 rounded w-1/2"></div></div>
         </div>
       </div>
 
-      <!-- Dynamic Video Cards Grid -->
-      <div id="videoGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+      <!-- Dynamic Cards Grid -->
+      <div id="videoGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
 
-      <!-- Smooth Empty State -->
-      <div id="emptyState" class="hidden glass rounded-3xl p-10 text-center space-y-3">
-        <div class="w-14 h-14 mx-auto rounded-2xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-2xl">
-          🎬
-        </div>
-        <h3 class="text-lg font-bold text-white">No matching videos found</h3>
-        <p class="text-sm text-slate-400 max-w-sm mx-auto">Try searching with a different keyword or switch to another category tab.</p>
-        <button onclick="resetFilters()" class="mt-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#00d2ff] to-[#7c3aed] text-white text-xs font-extrabold active:scale-95 transition">
-          Show All Videos
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden glass rounded-2xl p-8 text-center space-y-2.5 border">
+        <div class="text-2xl">🎬</div>
+        <h3 class="text-base font-bold text-white">No matching videos</h3>
+        <p class="text-xs text-slate-400">Try a different keyword or switch category.</p>
+        <button onclick="resetFilters()" class="mt-1 px-4 py-2 rounded-full bg-gradient-to-r from-[#00d2ff] to-[#7c3aed] text-white text-xs font-extrabold active:scale-95 transition">
+          Show All
         </button>
       </div>
     </section>
   </main>
 
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="mt-12 border-t border-white/10 bg-[#080b10]/90">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="text-xs text-slate-400 text-center sm:text-left">
-        © <span id="yearSpan"></span> <span class="font-bold text-white">VIRALHUB</span> • Powered by GitHub Pages & Telegram Bot Automation
+  <!-- ==================== CLEAN FOOTER ==================== -->
+  <footer class="mt-10 border-t border-white/10 bg-[#080b12]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
+      <div class="text-[11px] sm:text-xs text-slate-400">
+        © <span id="yearSpan"></span> <span class="font-bold text-white">VIRALHUB</span> • Powered by <span class="font-semibold text-[#00d2ff]">Sanskari Club</span>
       </div>
-      <div class="flex items-center gap-3">
-        <!-- Admin Helper Drawer Trigger -->
-        <button
-          onclick="toggleAdminDrawer(true)"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-xs font-semibold text-slate-300 hover:text-white transition"
-          title="Admin Helper & JSON Format"
-        >
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-          </svg>
-          Admin Helper
-        </button>
-
-        <!-- Back to Top -->
-        <button
-          onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
-          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-xs font-semibold text-slate-300 hover:text-white transition"
-        >
-          ↑ Top
-        </button>
-      </div>
+      <button
+        onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+        class="px-3 py-1 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-semibold text-slate-300 transition shrink-0"
+      >
+        ↑ Top
+      </button>
     </div>
   </footer>
 
-  <!-- ==================== ADMIN HELPER DRAWER ==================== -->
-  <div id="adminDrawerOverlay" class="fixed inset-0 z-50 hidden">
-    <div onclick="toggleAdminDrawer(false)" class="absolute inset-0 bg-black/75 backdrop-blur-xs"></div>
-    <aside
-      id="adminDrawerPanel"
-      class="drawer-panel absolute right-0 top-0 h-full w-full max-w-md bg-[#0f141e] border-l border-white/10 p-6 overflow-y-auto translate-x-full shadow-2xl space-y-6"
-    >
-      <div class="flex items-center justify-between border-b border-white/10 pb-4">
-        <div>
-          <h3 class="text-lg font-extrabold text-white">Admin Helper</h3>
-          <p class="text-xs text-slate-400">Telegram Bot Cheat-Sheet & JSON Schema</p>
+  <!-- ==================== MULTI-PHOTO GALLERY MODAL ==================== -->
+  <div id="galleryModal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex flex-col">
+    <!-- Modal Header -->
+    <div class="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-[#0b101b] shrink-0">
+      <div class="min-w-0 pr-3">
+        <h3 id="modalTitle" class="text-sm font-extrabold text-white truncate"></h3>
+        <div class="flex items-center gap-2 text-[11px] text-slate-400">
+          <span id="modalDate"></span>
+          <span>•</span>
+          <span id="modalPhotoCount"></span>
         </div>
-        <button onclick="toggleAdminDrawer(false)" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold flex items-center justify-center">✕</button>
       </div>
+      <button onclick="closeGallery()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold flex items-center justify-center shrink-0">
+        ✕
+      </button>
+    </div>
 
-      <!-- Telegram Bot Commands -->
-      <div class="space-y-2.5">
-        <h4 class="text-xs font-bold uppercase tracking-wider text-[#00d2ff]">Telegram Bot Hashtags</h4>
-        <p class="text-xs text-slate-400 leading-relaxed">
-          Send a photo (thumbnail) with a caption containing the video link and one of these hashtags to your bot:
-        </p>
-        <div class="grid grid-cols-2 gap-2 text-xs">
-          <div class="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30"><span class="font-mono font-bold text-emerald-300">#new</span><div class="text-slate-400 mt-0.5">New Video</div></div>
-          <div class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30"><span class="font-mono font-bold text-amber-300">#trending</span><div class="text-slate-400 mt-0.5">Trending Video</div></div>
-          <div class="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30"><span class="font-mono font-bold text-rose-300">#viral</span><div class="text-slate-400 mt-0.5">Most Viral Video</div></div>
-          <div class="p-2.5 rounded-xl bg-slate-500/15 border border-slate-400/30"><span class="font-mono font-bold text-sky-300">#old</span><div class="text-slate-400 mt-0.5">Old Videos</div></div>
-        </div>
-      </div>
+    <!-- Vertically Stacked Photos List -->
+    <div id="modalPhotosList" class="modal-anim flex-1 overflow-y-auto px-3 sm:px-6 py-4 space-y-3 max-w-2xl w-full mx-auto"></div>
 
-      <!-- Expected JSON Format -->
-      <div class="space-y-2.5">
-        <div class="flex items-center justify-between">
-          <h4 class="text-xs font-bold uppercase tracking-wider text-violet-400">videos.json Format</h4>
-          <button onclick="copySampleJson()" class="text-[11px] font-bold text-[#00d2ff] hover:underline">Copy JSON</button>
-        </div>
-        <pre id="sampleJsonBlock" class="p-4 rounded-2xl bg-[#080b10] border border-white/10 text-[11px] text-emerald-300 font-mono overflow-x-auto leading-relaxed">[
-  {
-    "id": "vid-001",
-    "title": "Epic Viral Clip Title",
-    "description": "Short caption here",
-    "category": "Most Viral Video",
-    "thumbnail": "https://example.com/thumb.jpg",
-    "url": "https://example.com/watch",
-    "date": "2026-12-27"
-  }
-]</pre>
+    <!-- Sticky Bottom Action Bar -->
+    <div class="p-3 border-t border-white/10 bg-[#0b101b] shrink-0">
+      <div class="max-w-2xl mx-auto flex items-center gap-2">
+        <a
+          id="modalWatchBtn"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#00d2ff] to-[#7c3aed] text-white text-xs font-extrabold active:scale-95 transition"
+        >
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+          Watch Video
+        </a>
+        <button
+          id="modalCopyBtn"
+          type="button"
+          class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-white text-xs font-bold active:scale-95 transition"
+        >
+          Copy Link
+        </button>
       </div>
-    </aside>
+    </div>
   </div>
 
-  <!-- ==================== TOAST NOTIFICATION ==================== -->
-  <div
-    id="toast"
-    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden px-4 py-2.5 rounded-full bg-[#1a2232] border border-[#00d2ff]/40 text-white text-xs font-bold shadow-2xl whitespace-nowrap"
-  ></div>
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden px-4 py-2 rounded-full bg-[#1a2234] border border-[#00d2ff]/40 text-white text-xs font-bold shadow-2xl whitespace-nowrap"></div>
 
-  <!-- ==================== JAVASCRIPT ==================== -->
   <script>
-    // Exact Category Definitions
     const CATEGORIES = [
-      { id: 'All Videos', label: 'All Videos', badge: null },
-      { id: 'New Video', label: 'New Video', badge: 'NEW', badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' },
-      { id: 'Trending Video', label: 'Trending Video', badge: 'TRENDING', badgeClass: 'bg-amber-500/20 text-amber-300 border-amber-500/40' },
-      { id: 'Most Viral Video', label: 'Most Viral Video', badge: 'VIRAL', badgeClass: 'bg-rose-500/20 text-rose-300 border-rose-500/40' },
-      { id: 'Old Videos', label: 'Old Videos', badge: 'CLASSIC', badgeClass: 'bg-sky-500/20 text-sky-300 border-sky-500/40' }
+      { id: 'All Videos', label: 'All', badge: null },
+      { id: 'New Video', label: 'New', badge: 'NEW', badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' },
+      { id: 'Trending Video', label: 'Trending', badge: 'HOT', badgeClass: 'bg-amber-500/20 text-amber-300 border-amber-500/40' },
+      { id: 'Most Viral Video', label: 'Most Viral', badge: 'VIRAL', badgeClass: 'bg-rose-500/20 text-rose-300 border-rose-500/40' },
+      { id: 'Old Videos', label: 'Old Videos', badge: 'OLD', badgeClass: 'bg-sky-500/20 text-sky-300 border-sky-500/40' }
     ];
 
-    // Fallback Demo Videos (8 samples — 2 per category)
     const DEMO_VIDEOS = [
       {
-        id: 'demo-viral-1',
-        title: 'Midnight Drift City Run — 4K Cinematic Reel',
-        description: 'The most shared night street cinematography clip of the week with neon reflections and raw sound.',
+        id: 'demo-1',
+        title: 'Midnight Drift City Run — 4K Reel',
         category: 'Most Viral Video',
-        thumbnail: 'https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1280&q=80',
-        url: 'https://www.youtube.com/results?search_query=4k+night+drive+cinematic',
+        thumbnails: [
+          'https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1200&q=80',
+          'https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=1200&q=80',
+          'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80'
+        ],
+        url: 'https://www.youtube.com/results?search_query=4k+night+drive',
         date: '2026-12-27'
       },
       {
-        id: 'demo-viral-2',
-        title: 'Incredible Drone Dive Over Misty Mountain Peaks',
-        description: 'One-take FPV flight plunging straight through the clouds at sunrise.',
-        category: 'Most Viral Video',
-        thumbnail: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1280&q=80',
-        url: 'https://www.youtube.com/results?search_query=fpv+drone+mountain+dive',
-        date: '2026-12-25'
-      },
-      {
-        id: 'demo-new-1',
-        title: 'Future Gaming Setup Tour — Minimal Dark Edition',
-        description: 'Clean obsidian desk build with ambient cyan light strips and ultra-wide display.',
+        id: 'demo-2',
+        title: 'Future Gaming Setup Tour',
         category: 'New Video',
-        thumbnail: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1280&q=80',
-        url: 'https://www.youtube.com/results?search_query=dark+minimal+gaming+setup',
-        date: '2026-12-27'
-      },
-      {
-        id: 'demo-new-2',
-        title: 'Neon Tokyo Rain Walk — Binaural Audio',
-        description: 'Freshly uploaded late-night walk through Shibuya glowing under winter rain.',
-        category: 'New Video',
-        thumbnail: 'https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=1280&q=80',
-        url: 'https://www.youtube.com/results?search_query=tokyo+rain+night+walk+4k',
+        thumbnail: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80',
+        url: 'https://www.youtube.com/results?search_query=gaming+setup',
         date: '2026-12-26'
-      },
-      {
-        id: 'demo-trend-1',
-        title: 'Next-Gen Synthwave Live Mix (Non-Stop)',
-        description: 'Trending studio session featuring analog synths and hypnotic visuals.',
-        category: 'Trending Video',
-        thumbnail: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1280&q=80',
-        url: 'https://www.youtube.com/results?search_query=synthwave+live+mix',
-        date: '2026-12-24'
-      },
-      {
-        id: 'demo-trend-2',
-        title: 'Street Food Masters: High-Flame Wok Art',
-        description: 'Watch culinary pros serve sizzling plates in seconds with unmatched precision.',
-        category: 'Trending Video',
-        thumbnail: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1280&q=80',
-        url: 'https://www.youtube.com/results?search_query=street+food+wok+masters',
-        date: '2026-12-22'
-      },
-      {
-        id: 'demo-old-1',
-        title: 'Retro Arcade Legends: Golden Era Highlights',
-        description: 'A nostalgic throwback to the classic 80s and 90s arcade cabinets we all loved.',
-        category: 'Old Videos',
-        thumbnail: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1280&q=80',
-        url: 'https://www.youtube.com/results?search_query=retro+arcade+classics',
-        date: '2024-08-14'
-      },
-      {
-        id: 'demo-old-2',
-        title: 'Classic Vinyl Lo-Fi Session (Archive Edition)',
-        description: 'Timeless crackle, warm chords, and cozy studio vibes from the archive vault.',
-        category: 'Old Videos',
-        thumbnail: 'https://images.unsplash.com/photo-1461360370896-922624d12aa1?auto=format&fit=crop&w=1280&q=80',
-        url: 'https://www.youtube.com/results?search_query=vinyl+lofi+classic+mix',
-        date: '2023-11-03'
       }
     ];
 
     let allVideos = [];
     let activeCategory = 'All Videos';
     let searchQuery = '';
+    let currentHeroVideo = null;
 
-    // Utility: Normalize Category Name
+    // Smart Auto-Hide Header on Scroll
+    let lastScrollY = window.scrollY;
+    const headerEl = document.getElementById('smartHeader');
+    window.addEventListener('scroll', () => {
+      const currentY = window.scrollY;
+      if (currentY <= 40) {
+        headerEl.classList.remove('header-hidden');
+      } else if (currentY > lastScrollY + 6) {
+        headerEl.classList.add('header-hidden');
+      } else if (currentY < lastScrollY - 6) {
+        headerEl.classList.remove('header-hidden');
+      }
+      lastScrollY = currentY;
+    }, { passive: true });
+
+    // Strip Time — Show Date Only
+    function formatDateOnly(raw) {
+      if (!raw) return '';
+      const datePart = String(raw).trim().split(/[T ]/)[0];
+      const parts = datePart.split('-');
+      if (parts.length === 3) {
+        const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+        const m = parseInt(parts[1], 10) - 1;
+        if (months[m]) return `${parts[2]} ${months[m]} ${parts[0]}`;
+      }
+      return datePart;
+    }
+
     function normalizeCategory(raw) {
       const val = String(raw || '').toLowerCase().trim();
       if (val.includes('new')) return 'New Video';
@@ -466,7 +382,12 @@
       return CATEGORIES.find(c => c.id === catName) || CATEGORIES[1];
     }
 
-    // Utility: Toast Message
+    function getPhotosList(v) {
+      if (Array.isArray(v.thumbnails) && v.thumbnails.length > 0) return v.thumbnails;
+      if (v.thumbnail) return [v.thumbnail];
+      return ['https://placehold.co/640x360/111827/00d2ff?text=VIRALHUB'];
+    }
+
     function showToast(msg) {
       const toast = document.getElementById('toast');
       toast.textContent = msg;
@@ -474,10 +395,9 @@
       void toast.offsetWidth;
       toast.classList.add('toast-active');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2200);
     }
 
-    // Utility: Copy to Clipboard (iFrame Safe)
     function copyLink(url) {
       const temp = document.createElement('textarea');
       temp.value = url;
@@ -487,18 +407,13 @@
       temp.select();
       try {
         document.execCommand('copy');
-        showToast('Link copied to clipboard! 📋');
+        showToast('Link copied!');
       } catch {
-        showToast('Could not copy link');
+        showToast('Copy failed');
       }
       document.body.removeChild(temp);
     }
 
-    function copySampleJson() {
-      copyLink(document.getElementById('sampleJsonBlock').textContent);
-    }
-
-    // Utility: Escape HTML to prevent XSS
     function escapeHtml(str) {
       return String(str || '')
         .replace(/&/g, '&amp;')
@@ -507,31 +422,27 @@
         .replace(/"/g, '&quot;');
     }
 
-    // Fetch videos.json with Cache Busting & Graceful Fallback
     async function loadVideos() {
-      const sourceBadge = document.getElementById('dataSourceBadge');
       try {
         const res = await fetch(`./videos.json?t=${Date.now()}`, { cache: 'no-store' });
-        if (!res.ok) throw new Error('videos.json not found');
+        if (!res.ok) throw new Error('No JSON');
         const data = await res.json();
-        if (!Array.isArray(data) || data.length === 0) throw new Error('Empty JSON');
+        if (!Array.isArray(data) || data.length === 0) throw new Error('Empty');
 
         allVideos = data.map((v, i) => ({
           id: v.id || `vid-${i}`,
           title: v.title || 'Untitled Video',
-          description: v.description || 'Tap Watch Video to open this clip.',
           category: normalizeCategory(v.category),
-          thumbnail: v.thumbnail || 'https://placehold.co/640x360/121722/00d2ff?text=VIRALHUB',
+          thumbnails: getPhotosList(v),
           url: v.url || '#',
-          date: v.date || 'Recent'
+          date: formatDateOnly(v.date)
         }));
-
-        sourceBadge.textContent = 'Live JSON';
-        sourceBadge.className = 'hidden md:inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
       } catch {
-        allVideos = DEMO_VIDEOS;
-        sourceBadge.textContent = 'Demo Mode';
-        sourceBadge.className = 'hidden md:inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-violet-500/15 text-violet-300 border border-violet-500/30';
+        allVideos = DEMO_VIDEOS.map(v => ({
+          ...v,
+          thumbnails: getPhotosList(v),
+          date: formatDateOnly(v.date)
+        }));
       }
 
       document.getElementById('totalVideosPill').textContent = `${allVideos.length} Videos`;
@@ -541,7 +452,6 @@
       renderGrid();
     }
 
-    // Render Sticky Category Tabs
     function renderTabs() {
       const container = document.getElementById('categoryTabs');
       container.innerHTML = CATEGORIES.map(cat => {
@@ -550,24 +460,21 @@
           <button
             type="button"
             onclick="setCategory('${cat.id}')"
-            class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition active:scale-95 ${
+            class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold transition active:scale-95 ${
               isActive
-                ? 'bg-gradient-to-r from-[#00d2ff] to-[#7c3aed] text-white shadow-lg shadow-cyan-500/20'
-                : 'bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 border border-white/10'
+                ? 'bg-gradient-to-r from-[#00d2ff] to-[#7c3aed] text-white shadow-md shadow-cyan-500/20'
+                : 'bg-white/[0.05] hover:bg-white/[0.09] text-slate-300 border border-white/10'
             }"
           >
             <span>${cat.label}</span>
-            ${cat.badge ? `<span class="px-1.5 py-0.5 rounded-full text-[9px] font-extrabold tracking-wider ${isActive ? 'bg-white/25 text-white' : 'bg-white/10 text-slate-300'}">${cat.badge}</span>` : ''}
           </button>
         `;
       }).join('');
     }
 
-    // Render Featured Hero Banner (Latest Most Viral Video)
     function renderHero() {
       const heroSection = document.getElementById('heroSection');
-      const showHero = activeCategory === 'All Videos' && searchQuery === '';
-      if (!showHero) {
+      if (activeCategory !== 'All Videos' || searchQuery !== '') {
         heroSection.classList.add('hidden');
         return;
       }
@@ -578,16 +485,19 @@
         return;
       }
 
-      document.getElementById('heroBackdrop').src = viral.thumbnail;
+      currentHeroVideo = viral;
+      document.getElementById('heroBackdrop').src = viral.thumbnails[0];
       document.getElementById('heroTitle').textContent = viral.title;
-      document.getElementById('heroDesc').textContent = viral.description || '';
       document.getElementById('heroDate').textContent = viral.date;
       document.getElementById('heroWatchBtn').href = viral.url;
       document.getElementById('heroCopyBtn').onclick = () => copyLink(viral.url);
       heroSection.classList.remove('hidden');
     }
 
-    // Render Responsive Video Grid
+    function openHeroGallery() {
+      if (currentHeroVideo) openGallery(currentHeroVideo.id);
+    }
+
     function renderGrid() {
       const grid = document.getElementById('videoGrid');
       const empty = document.getElementById('emptyState');
@@ -597,8 +507,7 @@
         const matchCat = activeCategory === 'All Videos' || v.category === activeCategory;
         const matchQuery = !q ||
           v.title.toLowerCase().includes(q) ||
-          v.category.toLowerCase().includes(q) ||
-          (v.description || '').toLowerCase().includes(q);
+          v.category.toLowerCase().includes(q);
         return matchCat && matchQuery;
       });
 
@@ -619,48 +528,44 @@
         const meta = getCategoryMeta(v.category);
         const safeUrl = escapeHtml(v.url);
         const safeTitle = escapeHtml(v.title);
-        const safeDesc = escapeHtml(v.description || '');
-        const safeThumb = escapeHtml(v.thumbnail);
-        const safeDate = escapeHtml(v.date || '');
+        const safeThumb = escapeHtml(v.thumbnails[0]);
+        const safeDate = escapeHtml(v.date);
+        const count = v.thumbnails.length;
 
         return `
-          <article class="glass-card rounded-2xl overflow-hidden flex flex-col group">
-            <!-- 16:9 Thumbnail -->
-            <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="relative block aspect-video overflow-hidden bg-[#0e131d]">
+          <article class="glass-card rounded-2xl overflow-hidden flex flex-col">
+            <!-- Thumbnail (Tap to view full photo list) -->
+            <div onclick='openGallery(${JSON.stringify(v.id)})' class="relative aspect-video overflow-hidden bg-[#0e131d] cursor-pointer">
               <img
                 src="${safeThumb}"
                 alt="${safeTitle}"
                 loading="lazy"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                onerror="this.src='https://placehold.co/640x360/121722/00d2ff?text=VIRALHUB'"
+                class="w-full h-full object-cover"
+                onerror="this.src='https://placehold.co/640x360/111827/00d2ff?text=VIRALHUB'"
               />
-              <!-- Hover Play Overlay -->
-              <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[#00d2ff] to-[#7c3aed] flex items-center justify-center text-white shadow-xl scale-90 group-hover:scale-100 transition-transform">
-                  <svg class="w-5 h-5 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
-                </div>
-              </div>
-              <!-- Category Pill Badge -->
-              <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider border backdrop-blur-md ${meta.badgeClass}">
+              <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-wider border backdrop-blur-md ${meta.badgeClass}">
                 ${meta.badge || v.category}
               </span>
-            </a>
+              ${count > 1 ? `
+                <span class="absolute top-2 right-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-black/65 border border-white/20 text-white backdrop-blur-md">
+                  📷 ${count} Photos
+                </span>
+              ` : ''}
+            </div>
 
-            <!-- Card Body -->
-            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
-              <div class="space-y-1.5">
-                <div class="text-[11px] font-medium text-slate-400">${safeDate}</div>
-                <h3 class="text-sm font-bold text-white leading-snug line-clamp-2 group-hover:text-[#00d2ff] transition-colors">${safeTitle}</h3>
-                <p class="text-xs text-slate-400 line-clamp-2">${safeDesc}</p>
+            <!-- Body -->
+            <div class="p-3.5 flex-1 flex flex-col justify-between gap-2.5">
+              <div class="space-y-1">
+                ${safeDate ? `<div class="text-[11px] font-medium text-slate-400">${safeDate}</div>` : ''}
+                <h3 onclick='openGallery(${JSON.stringify(v.id)})' class="text-sm font-bold text-white leading-snug line-clamp-2 cursor-pointer">${safeTitle}</h3>
               </div>
 
-              <!-- Actions -->
-              <div class="flex items-center gap-2 pt-1">
+              <div class="flex items-center gap-2 pt-0.5">
                 <a
                   href="${safeUrl}"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-white/[0.06] hover:bg-gradient-to-r hover:from-[#00d2ff] hover:to-[#7c3aed] border border-white/10 hover:border-transparent text-white text-xs font-bold transition active:scale-95"
+                  class="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-white/[0.07] hover:bg-gradient-to-r hover:from-[#00d2ff] hover:to-[#7c3aed] border border-white/10 hover:border-transparent text-white text-xs font-bold transition active:scale-95"
                 >
                   <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
                   Watch Video
@@ -668,9 +573,8 @@
                 <button
                   type="button"
                   onclick='copyLink(${JSON.stringify(v.url)})'
-                  class="w-9 h-9 shrink-0 rounded-xl bg-white/[0.05] hover:bg-white/[0.12] border border-white/10 text-slate-300 hover:text-white flex items-center justify-center transition active:scale-95"
-                  title="Copy Video Link"
-                  aria-label="Copy Video Link"
+                  class="w-9 h-9 shrink-0 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-slate-300 hover:text-white flex items-center justify-center transition active:scale-95"
+                  aria-label="Copy Link"
                 >
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
@@ -683,12 +587,44 @@
       }).join('');
     }
 
-    // Interactions
+    // Open Multi-Photo Vertical List Modal
+    function openGallery(videoId) {
+      const v = allVideos.find(item => item.id === videoId);
+      if (!v) return;
+
+      document.getElementById('modalTitle').textContent = v.title;
+      document.getElementById('modalDate').textContent = v.date;
+      document.getElementById('modalPhotoCount').textContent = `${v.thumbnails.length} ${v.thumbnails.length === 1 ? 'Photo' : 'Photos'}`;
+      document.getElementById('modalWatchBtn').href = v.url;
+      document.getElementById('modalCopyBtn').onclick = () => copyLink(v.url);
+
+      const listEl = document.getElementById('modalPhotosList');
+      listEl.innerHTML = v.thumbnails.map((src, idx) => `
+        <div class="rounded-2xl overflow-hidden border border-white/10 bg-[#111827]">
+          <img
+            src="${escapeHtml(src)}"
+            alt="${escapeHtml(v.title)} - ${idx + 1}"
+            class="w-full h-auto object-contain"
+            onerror="this.src='https://placehold.co/640x360/111827/00d2ff?text=Photo+${idx + 1}'"
+          />
+        </div>
+      `).join('');
+
+      document.getElementById('galleryModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeGallery() {
+      document.getElementById('galleryModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
     function setCategory(cat) {
       activeCategory = cat;
       renderTabs();
       renderHero();
       renderGrid();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function handleSearch(val) {
@@ -707,19 +643,6 @@
       renderTabs();
     }
 
-    function toggleAdminDrawer(open) {
-      const overlay = document.getElementById('adminDrawerOverlay');
-      const panel = document.getElementById('adminDrawerPanel');
-      if (open) {
-        overlay.classList.remove('hidden');
-        requestAnimationFrame(() => panel.classList.remove('translate-x-full'));
-      } else {
-        panel.classList.add('translate-x-full');
-        setTimeout(() => overlay.classList.add('hidden'), 280);
-      }
-    }
-
-    // Init
     document.getElementById('yearSpan').textContent = new Date().getFullYear();
     window.addEventListener('DOMContentLoaded', loadVideos);
   </script>
