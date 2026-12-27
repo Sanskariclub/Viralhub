@@ -51,18 +51,20 @@
       border-color: rgba(255, 255, 255, 0.07);
     }
 
-    .glass-card {
-      background: linear-gradient(180deg, rgba(21, 29, 46, 0.92) 0%, rgba(13, 18, 30, 0.96) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.07);
+    .overlay-card {
+      border: 1px solid rgba(255, 255, 255, 0.1);
       transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
 
-    .glass-card:hover {
-      border-color: rgba(0, 210, 255, 0.35);
-      box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.7), 0 0 18px -6px rgba(0, 210, 255, 0.2);
+    .overlay-card:hover {
+      border-color: rgba(0, 210, 255, 0.45);
+      box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.75), 0 0 18px -6px rgba(0, 210, 255, 0.25);
     }
 
-    /* Smooth Auto-Hide Header */
+    .card-gradient {
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0) 35%, rgba(5, 8, 15, 0.45) 60%, rgba(5, 8, 15, 0.92) 100%);
+    }
+
     #smartHeader {
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
@@ -98,7 +100,6 @@
   <!-- ==================== SMART AUTO-HIDE HEADER ==================== -->
   <header id="smartHeader" class="fixed top-0 left-0 right-0 z-40 glass border-b">
     <div class="max-w-7xl mx-auto px-3.5 sm:px-6 pt-2 pb-2 space-y-2">
-      <!-- Top Row: Logo + Count -->
       <div class="flex items-center justify-between gap-2">
         <a href="#top" onclick="resetFilters()" class="flex items-center gap-2 shrink-0">
           <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#00d2ff] to-[#7c3aed] flex items-center justify-center shadow-md shadow-cyan-500/20">
@@ -146,16 +147,15 @@
         />
       </div>
 
-      <!-- Compact Category Tabs inside same sticky header -->
+      <!-- Compact Category Tabs -->
       <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5" id="categoryTabs"></div>
     </div>
   </header>
 
-  <!-- Spacer for fixed header -->
   <div id="headerSpacer" class="h-[124px] sm:h-[96px]"></div>
 
   <!-- ==================== MAIN CONTENT ==================== -->
-  <main id="top" class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 py-4 space-y-6">
+  <main id="top" class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 py-4 space-y-5">
 
     <!-- FEATURED HERO BANNER -->
     <section id="heroSection" class="hidden">
@@ -164,21 +164,21 @@
           id="heroBackdrop"
           src=""
           alt="Featured Video"
+          decoding="async"
           class="absolute inset-0 w-full h-full object-cover object-center"
-          onerror="this.src='https://placehold.co/1280x720/111827/00d2ff?text=VIRALHUB'"
         />
         <div class="hero-overlay absolute inset-0"></div>
 
-        <div class="relative z-10 p-4 sm:p-8 max-w-xl space-y-2">
-          <div class="flex items-center gap-2">
-            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-500/25 border border-rose-400/40 text-rose-200 text-[10px] font-extrabold uppercase tracking-wider">
-              <span class="w-1.5 h-1.5 rounded-full bg-rose-400 animate-ping"></span>
+        <div class="relative z-10 p-4 sm:p-8 max-w-xl space-y-2 w-full">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-600/85 text-white text-[10px] font-extrabold uppercase tracking-wider backdrop-blur-md">
+              <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
               Most Viral
             </span>
-            <span id="heroDate" class="text-[11px] font-medium text-slate-300"></span>
+            <span id="heroDate" class="px-2 py-0.5 rounded-full bg-black/60 border border-white/15 text-[10px] font-semibold text-slate-100 backdrop-blur-md"></span>
           </div>
 
-          <h1 id="heroTitle" class="text-lg sm:text-3xl font-black tracking-tight text-white leading-snug line-clamp-2"></h1>
+          <h1 id="heroTitle" class="text-lg sm:text-3xl font-black tracking-tight text-white leading-snug line-clamp-2 drop-shadow"></h1>
 
           <div class="flex items-center gap-2 pt-1" onclick="event.stopPropagation()">
             <a
@@ -194,7 +194,7 @@
             <button
               id="heroCopyBtn"
               type="button"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-semibold active:scale-95 transition"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-black/55 hover:bg-black/75 border border-white/25 text-white text-xs font-semibold backdrop-blur-md active:scale-95 transition"
             >
               Copy Link
             </button>
@@ -216,19 +216,13 @@
       </div>
 
       <!-- Loading Skeleton -->
-      <div id="loadingGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-        <div class="rounded-2xl bg-surface/80 border border-white/5 overflow-hidden animate-pulse">
-          <div class="aspect-video bg-white/5"></div>
-          <div class="p-3.5 space-y-2"><div class="h-3.5 bg-white/10 rounded w-3/4"></div><div class="h-3 bg-white/5 rounded w-1/2"></div></div>
-        </div>
-        <div class="rounded-2xl bg-surface/80 border border-white/5 overflow-hidden animate-pulse">
-          <div class="aspect-video bg-white/5"></div>
-          <div class="p-3.5 space-y-2"><div class="h-3.5 bg-white/10 rounded w-2/3"></div><div class="h-3 bg-white/5 rounded w-1/2"></div></div>
-        </div>
+      <div id="loadingGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
+        <div class="aspect-video rounded-2xl bg-surface/80 border border-white/5 animate-pulse"></div>
+        <div class="aspect-video rounded-2xl bg-surface/80 border border-white/5 animate-pulse"></div>
       </div>
 
-      <!-- Dynamic Cards Grid -->
-      <div id="videoGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+      <!-- Dynamic Overlay Cards Grid -->
+      <div id="videoGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5"></div>
 
       <!-- Empty State -->
       <div id="emptyState" class="hidden glass rounded-2xl p-8 text-center space-y-2.5 border">
@@ -259,7 +253,6 @@
 
   <!-- ==================== MULTI-PHOTO GALLERY MODAL ==================== -->
   <div id="galleryModal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex flex-col">
-    <!-- Modal Header -->
     <div class="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-[#0b101b] shrink-0">
       <div class="min-w-0 pr-3">
         <h3 id="modalTitle" class="text-sm font-extrabold text-white truncate"></h3>
@@ -274,10 +267,8 @@
       </button>
     </div>
 
-    <!-- Vertically Stacked Photos List -->
     <div id="modalPhotosList" class="modal-anim flex-1 overflow-y-auto px-3 sm:px-6 py-4 space-y-3 max-w-2xl w-full mx-auto"></div>
 
-    <!-- Sticky Bottom Action Bar -->
     <div class="p-3 border-t border-white/10 bg-[#0b101b] shrink-0">
       <div class="max-w-2xl mx-auto flex items-center gap-2">
         <a
@@ -288,7 +279,7 @@
           class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#00d2ff] to-[#7c3aed] text-white text-xs font-extrabold active:scale-95 transition"
         >
           <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
-          Watch Video
+          Watch Now
         </a>
         <button
           id="modalCopyBtn"
@@ -307,10 +298,10 @@
   <script>
     const CATEGORIES = [
       { id: 'All Videos', label: 'All', badge: null },
-      { id: 'New Video', label: 'New', badge: 'NEW', badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' },
-      { id: 'Trending Video', label: 'Trending', badge: 'HOT', badgeClass: 'bg-amber-500/20 text-amber-300 border-amber-500/40' },
-      { id: 'Most Viral Video', label: 'Most Viral', badge: 'VIRAL', badgeClass: 'bg-rose-500/20 text-rose-300 border-rose-500/40' },
-      { id: 'Old Videos', label: 'Old Videos', badge: 'OLD', badgeClass: 'bg-sky-500/20 text-sky-300 border-sky-500/40' }
+      { id: 'New Video', label: 'New', badge: 'NEW', badgeClass: 'bg-emerald-600/85 text-white border-emerald-300/30' },
+      { id: 'Trending Video', label: 'Trending', badge: 'HOT', badgeClass: 'bg-amber-600/85 text-white border-amber-300/30' },
+      { id: 'Most Viral Video', label: 'Most Viral', badge: 'VIRAL', badgeClass: 'bg-rose-600/85 text-white border-rose-300/30' },
+      { id: 'Old Videos', label: 'Old Videos', badge: 'OLD', badgeClass: 'bg-sky-600/85 text-white border-sky-300/30' }
     ];
 
     const DEMO_VIDEOS = [
@@ -341,7 +332,12 @@
     let searchQuery = '';
     let currentHeroVideo = null;
 
-    // Smart Auto-Hide Header on Scroll
+    function fastImg(url, width = 640) {
+      if (!url || !url.startsWith('http')) return url;
+      if (url.includes('wsrv.nl')) return url;
+      return `https://wsrv.nl/?url=${encodeURIComponent(url)}&w=${width}&output=webp&q=75`;
+    }
+
     let lastScrollY = window.scrollY;
     const headerEl = document.getElementById('smartHeader');
     window.addEventListener('scroll', () => {
@@ -356,7 +352,6 @@
       lastScrollY = currentY;
     }, { passive: true });
 
-    // Strip Time — Show Date Only
     function formatDateOnly(raw) {
       if (!raw) return '';
       const datePart = String(raw).trim().split(/[T ]/)[0];
@@ -486,7 +481,13 @@
       }
 
       currentHeroVideo = viral;
-      document.getElementById('heroBackdrop').src = viral.thumbnails[0];
+      const backdrop = document.getElementById('heroBackdrop');
+      backdrop.onerror = () => {
+        backdrop.onerror = () => { backdrop.src = 'https://placehold.co/1280x720/111827/00d2ff?text=VIRALHUB'; };
+        backdrop.src = viral.thumbnails[0];
+      };
+      backdrop.src = fastImg(viral.thumbnails[0], 1000);
+
       document.getElementById('heroTitle').textContent = viral.title;
       document.getElementById('heroDate').textContent = viral.date;
       document.getElementById('heroWatchBtn').href = viral.url;
@@ -528,57 +529,66 @@
         const meta = getCategoryMeta(v.category);
         const safeUrl = escapeHtml(v.url);
         const safeTitle = escapeHtml(v.title);
-        const safeThumb = escapeHtml(v.thumbnails[0]);
+        const origThumb = escapeHtml(v.thumbnails[0]);
+        const safeThumb = escapeHtml(fastImg(v.thumbnails[0], 600));
         const safeDate = escapeHtml(v.date);
         const count = v.thumbnails.length;
 
         return `
-          <article class="glass-card rounded-2xl overflow-hidden flex flex-col">
-            <!-- Thumbnail (Tap to view full photo list) -->
-            <div onclick='openGallery(${JSON.stringify(v.id)})' class="relative aspect-video overflow-hidden bg-[#0e131d] cursor-pointer">
-              <img
-                src="${safeThumb}"
-                alt="${safeTitle}"
-                loading="lazy"
-                class="w-full h-full object-cover"
-                onerror="this.src='https://placehold.co/640x360/111827/00d2ff?text=VIRALHUB'"
-              />
-              <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-wider border backdrop-blur-md ${meta.badgeClass}">
+          <article onclick='openGallery(${JSON.stringify(v.id)})' class="overlay-card relative aspect-video rounded-2xl overflow-hidden bg-[#0e131d] cursor-pointer group">
+            <!-- Full Card Background Photo -->
+            <img
+              src="${safeThumb}"
+              alt="${safeTitle}"
+              loading="lazy"
+              decoding="async"
+              class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              onerror="this.onerror=null;this.src='${origThumb}'"
+            />
+            <div class="card-gradient absolute inset-0"></div>
+
+            <!-- Top Overlay: Category (Left) & Date + Photo Count (Right) -->
+            <div class="absolute top-2.5 left-2.5 right-2.5 flex items-start justify-between gap-2">
+              <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-wider border backdrop-blur-md shadow ${meta.badgeClass}">
                 ${meta.badge || v.category}
               </span>
-              ${count > 1 ? `
-                <span class="absolute top-2 right-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-black/65 border border-white/20 text-white backdrop-blur-md">
-                  📷 ${count} Photos
-                </span>
-              ` : ''}
+              <div class="flex flex-col items-end gap-1">
+                ${safeDate ? `
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-black/60 border border-white/15 text-slate-100 backdrop-blur-md">
+                    ${safeDate}
+                  </span>
+                ` : ''}
+                ${count > 1 ? `
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-black/65 border border-white/20 text-white backdrop-blur-md">
+                    📷 ${count}
+                  </span>
+                ` : ''}
+              </div>
             </div>
 
-            <!-- Body -->
-            <div class="p-3.5 flex-1 flex flex-col justify-between gap-2.5">
-              <div class="space-y-1">
-                ${safeDate ? `<div class="text-[11px] font-medium text-slate-400">${safeDate}</div>` : ''}
-                <h3 onclick='openGallery(${JSON.stringify(v.id)})' class="text-sm font-bold text-white leading-snug line-clamp-2 cursor-pointer">${safeTitle}</h3>
-              </div>
-
-              <div class="flex items-center gap-2 pt-0.5">
+            <!-- Bottom Overlay: Title + Watch Now & Copy Buttons -->
+            <div class="absolute bottom-0 left-0 right-0 p-3 flex flex-col gap-2">
+              <h3 class="text-sm font-bold text-white leading-tight line-clamp-1 drop-shadow">${safeTitle}</h3>
+              <div class="flex items-center gap-2" onclick="event.stopPropagation()">
                 <a
                   href="${safeUrl}"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-white/[0.07] hover:bg-gradient-to-r hover:from-[#00d2ff] hover:to-[#7c3aed] border border-white/10 hover:border-transparent text-white text-xs font-bold transition active:scale-95"
+                  class="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-xl bg-gradient-to-r from-[#00d2ff] to-[#7c3aed] text-white text-xs font-extrabold shadow-md active:scale-95 transition"
                 >
                   <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
-                  Watch Video
+                  Watch Now
                 </a>
                 <button
                   type="button"
                   onclick='copyLink(${JSON.stringify(v.url)})'
-                  class="w-9 h-9 shrink-0 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-slate-300 hover:text-white flex items-center justify-center transition active:scale-95"
+                  class="h-8 px-3 shrink-0 rounded-xl bg-black/60 hover:bg-black/80 border border-white/25 text-white text-xs font-bold backdrop-blur-md inline-flex items-center gap-1 active:scale-95 transition"
                   aria-label="Copy Link"
                 >
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
                   </svg>
+                  Copy
                 </button>
               </div>
             </div>
@@ -587,7 +597,6 @@
       }).join('');
     }
 
-    // Open Multi-Photo Vertical List Modal
     function openGallery(videoId) {
       const v = allVideos.find(item => item.id === videoId);
       if (!v) return;
@@ -602,10 +611,12 @@
       listEl.innerHTML = v.thumbnails.map((src, idx) => `
         <div class="rounded-2xl overflow-hidden border border-white/10 bg-[#111827]">
           <img
-            src="${escapeHtml(src)}"
+            src="${escapeHtml(fastImg(src, 900))}"
             alt="${escapeHtml(v.title)} - ${idx + 1}"
+            loading="lazy"
+            decoding="async"
             class="w-full h-auto object-contain"
-            onerror="this.src='https://placehold.co/640x360/111827/00d2ff?text=Photo+${idx + 1}'"
+            onerror="this.onerror=null;this.src='${escapeHtml(src)}'"
           />
         </div>
       `).join('');
