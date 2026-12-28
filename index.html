@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
 <title>VIRALHUB — Sanskari Club</title>
@@ -22,11 +22,11 @@
     --bottom-pad:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;touch-action:manipulation;-webkit-text-size-adjust:100%}
   body{
     margin:0;background:var(--bg);color:var(--text);
     font-family:"Plus Jakarta Sans",system-ui,sans-serif;
-    min-height:100vh;overflow-x:hidden;
+    min-height:100vh;overflow-x:hidden;touch-action:manipulation;
     background-image:
       radial-gradient(560px 340px at 8% -60px,rgba(255,62,122,.16),transparent 65%),
       radial-gradient(640px 380px at 96% -40px,rgba(139,92,246,.18),transparent 65%),
@@ -68,12 +68,13 @@
   .searchbox{position:relative;flex:1;max-width:400px;margin:0 auto;width:100%}
   .searchbox svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:14px;height:14px;stroke:var(--faint);pointer-events:none}
   .searchbox input{
-    width:100%;height:36px;border-radius:999px;border:1px solid var(--line2);
+    width:100%;height:38px;border-radius:999px;border:1px solid var(--line2);
     background:rgba(255,247,237,.05);color:var(--text);
-    padding:0 34px 0 34px;font:600 13px "Plus Jakarta Sans",sans-serif;outline:none;
+    padding:0 34px 0 34px;font:600 16px "Plus Jakarta Sans",sans-serif;outline:none;
     transition:border-color .2s,background .2s,box-shadow .2s;
   }
-  .searchbox input::placeholder{color:var(--faint);font-weight:500}
+  @media(min-width:768px){.searchbox input{font-size:13px;height:36px}}
+  .searchbox input::placeholder{color:var(--faint);font-weight:500;font-size:13px}
   .searchbox input::-webkit-search-cancel-button{display:none}
   .searchbox input:focus{border-color:rgba(255,62,122,.65);background:rgba(255,247,237,.08);box-shadow:0 0 0 3px rgba(255,62,122,.14)}
   .search-clear{
@@ -205,7 +206,7 @@
   .section-tools{margin-left:auto;display:flex;align-items:center;gap:6px}
   .sortsel{
     height:34px;border-radius:999px;border:1px solid var(--line2);background:var(--surface);
-    color:var(--text);font:700 12px "Plus Jakarta Sans",sans-serif;padding:0 12px;outline:none;cursor:pointer;
+    color:var(--text);font:700 13px "Plus Jakarta Sans",sans-serif;padding:0 12px;outline:none;cursor:pointer;
   }
   .clear-btn{background:none;border:0;color:var(--amber);font-size:12px;font-weight:800;padding:6px 4px}
   .clear-btn:hover{text-decoration:underline}
@@ -316,37 +317,43 @@
 
   /* ---------- Gallery modal ---------- */
   .modal{
-    position:fixed;inset:0;z-index:60;background:rgba(6,3,12,.95);backdrop-filter:blur(14px);
+    position:fixed;inset:0;z-index:60;background:rgba(6,3,12,.96);backdrop-filter:blur(14px);
     display:flex;flex-direction:column;animation:modalIn .22s ease;
   }
   @keyframes modalIn{from{opacity:0}to{opacity:1}}
   .modal-head{
-    display:flex;align-items:center;gap:10px;padding:12px 14px;
+    display:flex;align-items:center;gap:10px;padding:10px 14px;
     border-bottom:1px solid var(--line);background:rgba(18,10,34,.92);flex-shrink:0;
   }
-  .modal-head .info{min-width:0;flex:1}
-  .modal-head h3{margin:0;font-size:14.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .modal-head .sub{font-size:11px;color:var(--muted);font-weight:600;margin-top:2px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-  .close-btn{
-    width:36px;height:36px;border-radius:50%;border:1px solid var(--line2);flex-shrink:0;
-    background:rgba(255,247,237,.07);color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;
+  .back-btn{
+    display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 12px 0 8px;
+    border-radius:999px;border:1px solid var(--line2);flex-shrink:0;
+    background:rgba(255,247,237,.08);color:#fff;font-size:12.5px;font-weight:700;
     transition:all .15s;
   }
-  .close-btn:hover{background:var(--pink);border-color:transparent;transform:rotate(90deg)}
-  .modal-scroll{flex:1;overflow-y:auto;padding:14px}
-  .modal-inner{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+  .back-btn svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+  .back-btn:hover{background:var(--pink);border-color:transparent}
+  .back-btn:active{transform:scale(.94)}
+  .modal-head .info{min-width:0;flex:1}
+  .modal-head h3{margin:0;font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .modal-head .sub{font-size:11px;color:var(--muted);font-weight:600;margin-top:2px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .modal-scroll{flex:1;overflow-y:auto;padding:12px}
+  .modal-inner{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+  /* Original upload aspect ratio preserved cleanly */
   .stage{
-    position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line2);
-    background:#000;aspect-ratio:4/4.6;max-height:62vh;margin:0 auto;width:100%;
+    position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);
+    background:#080510;margin:0 auto;width:100%;display:flex;align-items:center;justify-content:center;
+    min-height:180px;
   }
-  @media(min-width:640px){.stage{aspect-ratio:16/11}}
-  .stage img{width:100%;height:100%;object-fit:contain;background:#080510}
+  .stage img{
+    width:100%;height:auto;max-height:76vh;object-fit:contain;display:block;
+  }
   .stage.slide-next img{animation:slideL .28s ease}
   .stage.slide-prev img{animation:slideR .28s ease}
   @keyframes slideL{from{transform:translateX(40px);opacity:.3}to{transform:none;opacity:1}}
   @keyframes slideR{from{transform:translateX(-40px);opacity:.3}to{transform:none;opacity:1}}
   .stage-nav{
-    position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;
+    position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;
     border:1px solid rgba(255,255,255,.35);background:rgba(11,7,20,.65);color:#fff;font-size:18px;
     backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;transition:all .15s;
   }
@@ -375,7 +382,7 @@
     flex-shrink:0;padding:10px 14px calc(10px + var(--bottom-pad));
     border-top:1px solid var(--line);background:rgba(18,10,34,.95);
   }
-  .modal-foot-inner{max-width:720px;margin:0 auto;display:flex;gap:8px}
+  .modal-foot-inner{max-width:760px;margin:0 auto;display:flex;gap:8px}
   .modal-foot .btn-watch{flex:1;justify-content:center;padding:10px 16px}
 
   /* ---------- Toast ---------- */
@@ -526,6 +533,10 @@
 <!-- ================= GALLERY MODAL ================= -->
 <div class="modal hidden" id="galleryModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal-head">
+    <button class="back-btn" id="modalCloseBtn" type="button" aria-label="Go back">
+      <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+      Back
+    </button>
     <div class="info">
       <h3 id="modalTitle"></h3>
       <div class="sub">
@@ -536,7 +547,6 @@
     <button class="like-btn" id="modalLikeBtn" type="button" aria-label="Like this video">
       <svg viewBox="0 0 24 24"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8z"/></svg>
     </button>
-    <button class="close-btn" id="modalCloseBtn" type="button" aria-label="Close gallery">✕</button>
   </div>
 
   <div class="modal-scroll" id="modalScroll">
@@ -580,8 +590,8 @@
   ];
 
   var DEMO_VIDEOS = [
-    { id:'demo-1', title:'Midnight Drift City Run — 4K Reel', category:'Most Viral Video', thumbnails:['https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1200&q=80'], url:'https://www.youtube.com/results?search_query=4k+night+drive', date:'2026-12-27' },
-    { id:'demo-2', title:'Future Gaming Setup Tour', category:'New Video', thumbnails:['https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80'], url:'https://www.youtube.com/results?search_query=gaming+setup', date:'2026-12-26' }
+    { id:'demo-1', title:'Midnight Drift City Run — 4K Reel', category:'Most Viral Video', thumbnails:['https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1200&q=80'], url:'https://www.youtube.com/results?search_query=4k+night+drive', date:'2026-12-28' },
+    { id:'demo-2', title:'Future Gaming Setup Tour', category:'New Video', thumbnails:['https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80'], url:'https://www.youtube.com/results?search_query=gaming+setup', date:'2026-12-27' }
   ];
 
   function getInitialCategory(){
@@ -616,17 +626,35 @@
     if (url.indexOf('wsrv.nl') !== -1) return url;
     return 'https://wsrv.nl/?url=' + encodeURIComponent(url) + '&w=' + (width || 720) + '&output=webp&q=75';
   }
+
+  /* Smart relative date: Today, Yesterday, 26 Dec, and 26 Dec 2025 (only after 1 full year) */
   function formatDateOnly(raw){
     if (!raw) return '';
     var part = String(raw).trim().split(/[T ]/)[0];
     var p = part.split('-');
-    if (p.length === 3){
-      var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-      var m = parseInt(p[1],10) - 1;
-      if (months[m]) return parseInt(p[2],10) + ' ' + months[m] + ' ' + p[0];
+    if (p.length !== 3) return part;
+
+    var y = parseInt(p[0], 10);
+    var m = parseInt(p[1], 10) - 1;
+    var d = parseInt(p[2], 10);
+    var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    if (!months[m] || isNaN(y) || isNaN(d)) return part;
+
+    var postDate = new Date(y, m, d);
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var diffDays = Math.round((today - postDate) / 86400000);
+
+    if (diffDays === 0) return 'Today';
+    if (diffDays === 1) return 'Yesterday';
+
+    var oneYearAgo = new Date(today.getFullYear() - 1, today.getMonth(), today.getDate());
+    if (postDate <= oneYearAgo) {
+      return d + ' ' + months[m] + ' ' + y;
     }
-    return part;
+    return d + ' ' + months[m];
   }
+
   function normalizeCategory(raw){
     var v = String(raw || '').toLowerCase().trim();
     if (v.indexOf('new') !== -1) return 'New Video';
@@ -934,7 +962,7 @@
       img.onerror = function(){ img.src = 'https://placehold.co/900x1000/1a1130/ffb627?text=VIRALHUB'; };
       img.src = src;
     };
-    img.src = fastImg(src, 1000);
+    img.src = fastImg(src, 1200);
     img.alt = modalVideo.title + ' — photo ' + (modalPhoto + 1);
     $('stageCount').textContent = (modalPhoto + 1) + ' / ' + n;
     $('stagePrev').style.display = n > 1 ? '' : 'none';
